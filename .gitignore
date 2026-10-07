@@ -26,6 +26,7 @@ Thumbs.db
 # Data / outputs
 data/raw/
 data/processed/
+reddit_consensus/data/
 *.csv
 !**/fixtures/**/*.csv
 *.parquet
