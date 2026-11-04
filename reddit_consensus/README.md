@@ -1,6 +1,6 @@
 # reddit_consensus (nflBets v2)
 
-Scrapes **r/nflbets** for the last 14 days and ranks **consensus picks** (most repeated bets across posts and comments).
+Scrapes Reddit betting subs (default **r/nflbets**; optional **r/sportsbook** with an NFL filter) and ranks **consensus picks** (most repeated bets across posts and comments).
 
 ## Scraping method (Scrapling)
 
@@ -33,14 +33,23 @@ python -m playwright install chromium
 ## Usage
 
 ```bash
-# Primary: Stealthy HTML scrape + consensus
+# Primary: Stealthy HTML scrape + consensus (r/nflbets)
 python -m reddit_consensus scrape --days 14
+
+# Larger pool: r/sportsbook, keep NFL-looking posts only
+python -m reddit_consensus scrape --days 14 --subreddit sportsbook --no-comments
 
 # Faster: skip comment enrichment
 python -m reddit_consensus scrape --days 14 --no-comments --scrolls 30
 
 # Re-run consensus only on saved raw posts
 python -m reddit_consensus consensus --input reddit_consensus/data/raw/posts_14d.json
+
+# Season archive (Arctic Shift): nflbets + sportsbook NFL filter, merged
+nflbets backtest-reddit --season 2025 --subreddits nflbets,sportsbook --refresh-posts
+# then point strategies at the merged cache:
+#   nflbets strategy compare --season 2025 \
+#     --posts reddit_consensus/data/raw/posts_season_2025_nflbets_sportsbook.json
 ```
 
 ## Output

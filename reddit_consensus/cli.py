@@ -11,7 +11,7 @@ from reddit_consensus.config import DEFAULT_DAYS, PROCESSED_DIR, RAW_DIR
 from reddit_consensus.consensus import analyze_file, build_consensus, save_consensus
 from reddit_consensus.scrape import save_posts, scrape_subreddit
 
-app = typer.Typer(help="Scrape r/nflbets and rank consensus picks.")
+app = typer.Typer(help="Scrape Reddit betting subs and rank consensus picks.")
 console = Console()
 
 
@@ -32,12 +32,25 @@ def scrape_cmd(
         "--scrolls",
         help="Deprecated/ignored: Reddit /new/ scroll corrupts the feed; pagination uses after=",
     ),
+    subreddit: str = typer.Option(
+        "nflbets",
+        "--subreddit",
+        "-s",
+        help="Subreddit to scrape (e.g. nflbets, sportsbook)",
+    ),
+    nfl_only: bool | None = typer.Option(
+        None,
+        "--nfl-only/--all-sports",
+        help="Filter to NFL-looking posts (default: on for non-nflbets subs)",
+    ),
 ) -> None:
-    """Fetch r/nflbets posts for the last N days and compute consensus."""
+    """Fetch posts for the last N days and compute consensus."""
     posts, meta = scrape_subreddit(
         days=days,
         include_comments=not no_comments,
         max_scrolls=scrolls,
+        subreddit=subreddit,
+        nfl_only=nfl_only,
     )
     raw_path = save_posts(posts, meta, days=days)
     rows = build_consensus(posts)

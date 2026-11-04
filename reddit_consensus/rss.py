@@ -99,7 +99,13 @@ def _fetch_rss_body(url: str) -> str:
     return ""
 
 
-def fetch_rss_scrapling(*, days: int = 14, limit: int = 100, max_pages: int = 40) -> list[RedditPost]:
+def fetch_rss_scrapling(
+    *,
+    days: int = 14,
+    limit: int = 100,
+    max_pages: int = 40,
+    subreddit: str = SUBREDDIT,
+) -> list[RedditPost]:
     """Fetch posts via Reddit Atom RSS (Scrapling first, httpx fallback)."""
     cutoff = _cutoff_ts(days)
     posts: list[RedditPost] = []
@@ -107,7 +113,7 @@ def fetch_rss_scrapling(*, days: int = 14, limit: int = 100, max_pages: int = 40
     after: str | None = None
 
     for _ in range(max_pages):
-        url = f"https://www.reddit.com/r/{SUBREDDIT}/new.rss?limit={limit}"
+        url = f"https://www.reddit.com/r/{subreddit}/new.rss?limit={limit}"
         if after:
             url += f"&after={after}"
         body = _fetch_rss_body(url)

@@ -12,7 +12,9 @@ from reddit_consensus.scrape import RedditPost, _cutoff_ts
 
 logger = logging.getLogger(__name__)
 
-LISTING_URL = f"https://www.reddit.com/r/{SUBREDDIT}/new/"
+
+def listing_html_url(subreddit: str) -> str:
+    return f"https://www.reddit.com/r/{subreddit}/new/"
 
 
 def _parse_created(value: Any) -> float:
@@ -114,6 +116,7 @@ def fetch_html_stealthy(
     days: int = DEFAULT_DAYS,
     max_scrolls: int = 0,
     max_pages: int = 20,
+    subreddit: str = SUBREDDIT,
 ) -> list[RedditPost]:
     """
     Primary Reddit scrape path per Scrapling docs / issue #402:
@@ -130,8 +133,9 @@ def fetch_html_stealthy(
 
     cutoff = _cutoff_ts(days)
     by_id: dict[str, RedditPost] = {}
+    listing_url = listing_html_url(subreddit)
 
-    logger.info("Stealthy HTML scrape: r/%s/new (single browser session)", SUBREDDIT)
+    logger.info("Stealthy HTML scrape: r/%s/new (single browser session)", subreddit)
 
     try:
         with StealthySession(**_session_kwargs()) as session:
@@ -151,7 +155,7 @@ def fetch_html_stealthy(
                 return batch
 
             try:
-                batch = fetch_page(LISTING_URL, "page 0")
+                batch = fetch_page(listing_url, "page 0")
             except Exception as exc:  # noqa: BLE001
                 logger.error("StealthySession page 0 failed: %s", exc)
                 return []
@@ -188,7 +192,7 @@ def fetch_html_stealthy(
             for page_i in range(1, max_pages + 1):
                 if not after or not oldest or oldest.created_utc <= cutoff:
                     break
-                url = f"{LISTING_URL}?count={25 * page_i}&after={after}"
+                url = f"{listing_url}?count={25 * page_i}&after={after}"
                 try:
                     batch = fetch_page(url, f"page {page_i} after={after}")
                 except Exception as exc:  # noqa: BLE001

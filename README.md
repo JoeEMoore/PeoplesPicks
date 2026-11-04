@@ -4,13 +4,27 @@ Personal NFL Polymarket research tool. Finds possible mispricings by comparing a
 
 ## reddit_consensus (v2)
 
-Scrapes **r/nflbets** for consensus picks using Scrapling **StealthyFetcher** on the HTML feed (real upvotes via `shreddit-post`). See [reddit_consensus/README.md](reddit_consensus/README.md):
+Scrapes **r/nflbets** (and optionally **r/sportsbook** with an NFL-only filter) for consensus picks using Scrapling **StealthyFetcher**. See [reddit_consensus/README.md](reddit_consensus/README.md):
 
 ```bash
 pip install -e ".[reddit]"
 python -m playwright install chromium
 python -m reddit_consensus scrape --days 14 --no-comments
+python -m reddit_consensus scrape --days 14 --subreddit sportsbook --no-comments
 ```
+
+### Strategy backtests (compare algorithms)
+
+Strategies live under `src/nflbets/strategies/<name>/` — each folder is one rule set, all settled the same way via nflverse odds:
+
+```bash
+nflbets strategy list
+nflbets strategy compare --season 2025 --stake 10
+nflbets strategy run --strategy reddit_spread_only --season 2025
+nflbets strategy run --strategy reddit_spread_sentiment --season 2025
+```
+
+See [src/nflbets/strategies/README.md](src/nflbets/strategies/README.md).
 
 ## Quick start
 

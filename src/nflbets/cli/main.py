@@ -21,10 +21,12 @@ markets_app = typer.Typer(help="Polymarket NFL market commands")
 model_app = typer.Typer(help="Fair-odds model commands")
 paper_app = typer.Typer(help="Paper trading ledger")
 live_app = typer.Typer(help="Live trading (disabled by default)")
+strategy_app = typer.Typer(help="Pluggable betting strategies (compare / backtest)")
 app.add_typer(markets_app, name="markets")
 app.add_typer(model_app, name="model")
 app.add_typer(paper_app, name="paper")
 app.add_typer(live_app, name="live")
+app.add_typer(strategy_app, name="strategy")
 
 console = Console()
 
@@ -289,13 +291,22 @@ def backtest_reddit(
         "--refresh-posts",
         help="Re-fetch Reddit archive when running --season",
     ),
+    subreddits: str = typer.Option(
+        "nflbets",
+        "--subreddits",
+        help="Comma-separated subs to pull for --season (e.g. nflbets,sportsbook)",
+    ),
 ) -> None:
-    """Backtest #1 r/nflbets pick per game using nflverse closing odds (default)."""
+    """Backtest #1 Reddit consensus pick per game using nflverse closing odds."""
     import json
     from dataclasses import asdict
 
     from nflbets.backtest.reddit_poly import run_reddit_poly_backtest, write_reddit_poly_report
-    from nflbets.backtest.season_data import fetch_arctic_shift_posts, nfl_season_2025_bounds
+    from nflbets.backtest.season_data import (
+        fetch_arctic_shift_multi,
+        fetch_arctic_shift_posts,
+        nfl_season_2025_bounds,
+    )
     from reddit_consensus.config import RAW_DIR
     from reddit_consensus.scrape import load_posts
 
@@ -312,25 +323,43 @@ def backtest_reddit(
         games = games_as_records(season=season)
         console.print(f"nflverse games: {len(games)} finished (REG+POST)")
         RAW_DIR.mkdir(parents=True, exist_ok=True)
-        season_raw = RAW_DIR / "posts_season_2025.json"
+        subs = [s.strip() for s in subreddits.split(",") if s.strip()]
+        if not subs:
+            raise typer.BadParameter("--subreddits must list at least one subreddit")
+        tag = "_".join(subs) if subs != ["nflbets"] else "nflbets"
+        season_raw = (
+            RAW_DIR / "posts_season_2025.json"
+            if tag == "nflbets"
+            else RAW_DIR / f"posts_season_2025_{tag}.json"
+        )
         if season_raw.exists() and not refresh_posts:
             post_rows, meta = load_posts(season_raw)
             console.print(f"Loaded cached posts: {season_raw} ({len(post_rows)} posts)")
         else:
-            console.print(f"Fetching r/nflbets via Arctic Shift {start} → {end} ...")
-            post_rows = fetch_arctic_shift_posts(start=start, end=end)
+            console.print(
+                f"Fetching r/{'+'.join(subs)} via Arctic Shift {start} → {end} ..."
+            )
+            if len(subs) == 1:
+                post_rows = fetch_arctic_shift_posts(start=start, end=end, subreddit=subs[0])
+                counts = {subs[0]: len(post_rows)}
+            else:
+                post_rows, counts = fetch_arctic_shift_multi(
+                    start=start, end=end, subreddits=subs
+                )
             meta = {
                 "season": season,
                 "start": start.isoformat(),
                 "end": end.isoformat(),
                 "source": "arctic_shift",
+                "subreddits": subs,
+                "counts_by_sub": counts,
                 "post_count": len(post_rows),
             }
             season_raw.write_text(
                 json.dumps({"meta": meta, "posts": [asdict(p) for p in post_rows]}, indent=2),
                 encoding="utf-8",
             )
-            console.print(f"Saved posts: {season_raw} ({len(post_rows)} posts)")
+            console.print(f"Saved posts: {season_raw} ({len(post_rows)} posts) {counts}")
     else:
         path = Path(posts)
         if not path.exists():
@@ -395,6 +424,141 @@ def backtest_reddit(
         console.print(f"... {len(result.trades) - 50} more trades in report")
     console.print(table)
     console.print(f"Report: {rc_out}")
+
+
+@strategy_app.command("list")
+def strategy_list() -> None:
+    """List registered strategy algorithms."""
+    from nflbets.strategies import available, get
+
+    table = Table(title="Betting strategies")
+    table.add_column("Name")
+    table.add_column("Description")
+    for name in available():
+        s = get(name)
+        table.add_row(s.name, s.description)
+    console.print(table)
+
+
+@strategy_app.command("run")
+def strategy_run(
+    strategy: str = typer.Option(..., "--strategy", "-s", help="Strategy name (see `strategy list`)"),
+    season: int = typer.Option(2025, help="NFL season year"),
+    stake: float = typer.Option(10.0, help="USD stake per pick"),
+    posts: Path = typer.Option(
+        Path("reddit_consensus/data/raw/posts_season_2025_nflbets_sportsbook.json"),
+        "--posts",
+        "-p",
+        help="Reddit posts JSON (needed for reddit_* strategies)",
+    ),
+) -> None:
+    """Backtest one strategy on a full season with nflverse settlement."""
+    import json
+
+    from nflbets.backtest.runner import (
+        default_season_games,
+        run_strategy_backtest,
+        write_strategy_report,
+    )
+    from nflbets.strategies import StrategyContext, get
+    from reddit_consensus.scrape import load_posts
+
+    strat = get(strategy)
+    games = default_season_games(season)
+    post_rows: list = []
+    if strategy.startswith("reddit"):
+        if not posts.exists():
+            raise typer.BadParameter(
+                f"Posts file required for {strategy}: {posts} "
+                "(run `nflbets backtest-reddit --season 2025` once to cache)"
+            )
+        post_rows, _ = load_posts(posts)
+        console.print(f"Loaded {len(post_rows)} posts for reddit strategies")
+    console.print(f"Running {strat.name} on {len(games)} games ...")
+    result = run_strategy_backtest(
+        strat,
+        games,
+        stake_usd=stake,
+        ctx=StrategyContext(posts=post_rows),
+    )
+    out = write_strategy_report(result)
+    s = result.to_dict()
+    console.print(
+        f"{strat.name}: decided={s['decided']} W={s['wins']} L={s['losses']} "
+        f"hit={s['hit_rate']} pnl=${s['total_pnl_usd']}"
+    )
+    if s.get("notes"):
+        console.print(f"[yellow]{s['notes']}[/yellow]")
+    console.print(f"Report: {out}")
+
+
+@strategy_app.command("compare")
+def strategy_compare(
+    strategies: str = typer.Option(
+        "reddit_consensus,reddit_consensus_no_big_fav,reddit_consensus_no_extremes,reddit_spread_only,reddit_spread_sentiment,reddit_ml_only,closing_favorite,closing_dog,home_ml,closing_home_spread",
+        "--strategies",
+        help="Comma-separated strategy names",
+    ),
+    season: int = typer.Option(2025, help="NFL season year"),
+    stake: float = typer.Option(10.0, help="USD stake per pick"),
+    posts: Path = typer.Option(
+        Path("reddit_consensus/data/raw/posts_season_2025_nflbets_sportsbook.json"),
+        "--posts",
+        "-p",
+        help="Reddit posts JSON for reddit_* strategies (merged nflbets+sportsbook NFL)",
+    ),
+) -> None:
+    """Run several strategies on the same games and print a comparison table."""
+    from nflbets.backtest.runner import (
+        compare_strategies,
+        default_season_games,
+        write_compare_report,
+        write_strategy_report,
+    )
+    from nflbets.strategies import StrategyContext, load_many
+    from reddit_consensus.scrape import load_posts
+
+    names = [n.strip() for n in strategies.split(",") if n.strip()]
+    strats = load_many(names)
+    games = default_season_games(season)
+    post_rows: list = []
+    if any(n.startswith("reddit") for n in names):
+        if not posts.exists():
+            raise typer.BadParameter(f"Posts file required: {posts}")
+        post_rows, _ = load_posts(posts)
+        console.print(f"Loaded {len(post_rows)} posts")
+    console.print(f"Comparing {len(strats)} strategies on {len(games)} games ...")
+    results = compare_strategies(
+        strats,
+        games,
+        stake_usd=stake,
+        ctx=StrategyContext(posts=post_rows),
+    )
+    for r in results.values():
+        write_strategy_report(r)
+    cmp_path = write_compare_report(results)
+
+    table = Table(title=f"Strategy comparison — season {season} @ ${stake}/bet")
+    table.add_column("Strategy")
+    table.add_column("Bets")
+    table.add_column("W-L")
+    table.add_column("Hit")
+    table.add_column("P&L")
+    table.add_column("Skipped")
+    # Sort by PnL descending
+    ranked = sorted(results.values(), key=lambda r: r.total_pnl, reverse=True)
+    for r in ranked:
+        hit = f"{r.hit_rate:.1%}" if r.hit_rate is not None else "—"
+        table.add_row(
+            r.strategy,
+            str(len(r.decided)),
+            f"{r.wins}-{r.losses}",
+            hit,
+            f"{r.total_pnl:+.2f}",
+            str(r.skipped_games),
+        )
+    console.print(table)
+    console.print(f"Compare report: {cmp_path}")
 
 
 @app.command("dashboard")

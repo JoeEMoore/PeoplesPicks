@@ -15,9 +15,12 @@ from reddit_consensus.config import DEFAULT_DAYS, RAW_DIR, SUBREDDIT, USER_AGENT
 
 logger = logging.getLogger(__name__)
 
-REDDIT_LISTING = f"https://www.reddit.com/r/{SUBREDDIT}/new.json"
 PULLPUSH_SUBMISSION = "https://api.pullpush.io/reddit/search/submission"
 PULLPUSH_COMMENT = "https://api.pullpush.io/reddit/search/comment"
+
+
+def listing_json_url(subreddit: str) -> str:
+    return f"https://www.reddit.com/r/{subreddit}/new.json"
 
 
 @dataclass
@@ -69,14 +72,16 @@ def fetch_listing_scrapling(
     days: int = DEFAULT_DAYS,
     limit_per_page: int = 100,
     max_pages: int = 20,
+    subreddit: str = SUBREDDIT,
 ) -> list[RedditPost]:
-    """Paginate r/nflbets/new.json using Scrapling Fetcher (curl_cffi)."""
+    """Paginate r/<subreddit>/new.json using Scrapling Fetcher (curl_cffi)."""
     from scrapling.fetchers import Fetcher
 
     cutoff = _cutoff_ts(days)
     posts: list[RedditPost] = []
     after: str | None = None
     headers = {"User-Agent": USER_AGENT}
+    base = listing_json_url(subreddit)
 
     for _ in range(max_pages):
         params: dict[str, str | int] = {
@@ -85,7 +90,7 @@ def fetch_listing_scrapling(
         }
         if after:
             params["after"] = after
-        url = f"{REDDIT_LISTING}?{urlencode(params)}"
+        url = f"{base}?{urlencode(params)}"
         resp = Fetcher.get(url, headers=headers, timeout=30)
         if getattr(resp, "status", 0) != 200:
             logger.warning("Scrapling Reddit listing HTTP %s", getattr(resp, "status", "?"))
@@ -146,6 +151,7 @@ def fetch_submissions_pullpush(
     days: int = DEFAULT_DAYS,
     size: int = 100,
     max_pages: int = 15,
+    subreddit: str = SUBREDDIT,
 ) -> list[RedditPost]:
     """Archive fallback: PullPush submission search."""
     cutoff = int(_cutoff_ts(days))
@@ -156,7 +162,7 @@ def fetch_submissions_pullpush(
     with httpx.Client(timeout=60.0, headers={"User-Agent": USER_AGENT}) as client:
         for _ in range(max_pages):
             params: dict[str, Any] = {
-                "subreddit": SUBREDDIT,
+                "subreddit": subreddit,
                 "size": size,
                 "sort": "desc",
                 "sort_type": "created_utc",
@@ -233,48 +239,70 @@ def attach_comments(posts: list[RedditPost], *, max_posts: int = 40, comments_pe
         time.sleep(0.25)
 
 
+def merge_posts(*groups: list[RedditPost]) -> list[RedditPost]:
+    """Dedupe by post id, keeping the higher-engagement copy."""
+    by_id: dict[str, RedditPost] = {}
+    for group in groups:
+        for p in group:
+            existing = by_id.get(p.id)
+            if existing is None:
+                by_id[p.id] = p
+            elif (p.score, p.num_comments) > (existing.score, existing.num_comments):
+                by_id[p.id] = p
+    return sorted(by_id.values(), key=lambda p: p.created_utc, reverse=True)
+
+
 def scrape_subreddit(
     *,
     days: int = DEFAULT_DAYS,
     include_comments: bool = True,
     max_scrolls: int = 25,
+    subreddit: str = SUBREDDIT,
+    nfl_only: bool | None = None,
 ) -> tuple[list[RedditPost], dict[str, Any]]:
     """
-    Scrape last N days from r/nflbets.
+    Scrape last N days from a subreddit.
 
     Primary: Scrapling StealthyFetcher on HTML (shreddit-post) — real scores.
     Fallbacks: RSS, then blocked JSON listing, then PullPush archive.
+
+    For multi-sport subs (e.g. sportsbook), pass nfl_only=True (default when
+    subreddit != nflbets) to keep NFL-looking posts only.
     """
+    if nfl_only is None:
+        nfl_only = subreddit.lower() != "nflbets"
+
     meta: dict[str, Any] = {
-        "subreddit": SUBREDDIT,
+        "subreddit": subreddit,
         "days": days,
         "scraped_at": utc_now_iso(),
         "sources": [],
+        "nfl_only": nfl_only,
     }
 
     from reddit_consensus.html_stealth import fetch_html_stealthy
     from reddit_consensus.rss import fetch_rss_scrapling
 
-    html_posts = fetch_html_stealthy(days=days, max_scrolls=max_scrolls)
+    html_posts = fetch_html_stealthy(days=days, max_scrolls=max_scrolls, subreddit=subreddit)
     if html_posts:
         meta["sources"].append("scrapling_html_stealthy")
 
     rss_posts: list[RedditPost] = []
     if len(html_posts) < 20:
-        rss_posts = fetch_rss_scrapling(days=days)
+        rss_posts = fetch_rss_scrapling(days=days, subreddit=subreddit)
         if rss_posts:
             meta["sources"].append("scrapling_rss")
 
     json_posts: list[RedditPost] = []
     if len(html_posts) + len(rss_posts) < 10:
-        json_posts = fetch_listing_scrapling(days=days)
+        json_posts = fetch_listing_scrapling(days=days, subreddit=subreddit)
         if json_posts:
             meta["sources"].append("scrapling_reddit_json")
 
     archive_posts: list[RedditPost] = []
     if len(html_posts) + len(rss_posts) + len(json_posts) < 25:
         time.sleep(2.0)
-        archive_posts = fetch_submissions_pullpush(days=days)
+        archive_posts = fetch_submissions_pullpush(days=days, subreddit=subreddit)
         if archive_posts:
             meta["sources"].append("pullpush_archive")
 
@@ -306,6 +334,20 @@ def scrape_subreddit(
         elif p.created_utc >= cutoff:
             posts.append(p)
     posts.sort(key=lambda p: p.created_utc, reverse=True)
+    meta["post_count_raw"] = len(posts)
+
+    if nfl_only and posts:
+        from reddit_consensus.nfl_filter import filter_nfl_posts
+
+        before = len(posts)
+        posts = filter_nfl_posts(posts)
+        meta["post_count_pre_nfl_filter"] = before
+        logger.info(
+            "NFL filter r/%s: %s → %s posts",
+            subreddit,
+            before,
+            len(posts),
+        )
 
     if include_comments and posts:
         attach_comments(posts)
@@ -318,9 +360,22 @@ def scrape_subreddit(
     return posts, meta
 
 
-def save_posts(posts: list[RedditPost], meta: dict[str, Any], *, days: int) -> Path:
+def save_posts(
+    posts: list[RedditPost],
+    meta: dict[str, Any],
+    *,
+    days: int,
+    filename: str | None = None,
+) -> Path:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    path = RAW_DIR / f"posts_{days}d.json"
+    if filename:
+        path = RAW_DIR / filename
+    else:
+        sub = str(meta.get("subreddit") or SUBREDDIT)
+        suffix = "" if sub == "nflbets" else f"_{sub}"
+        if meta.get("nfl_only") and sub != "nflbets":
+            suffix += "_nfl"
+        path = RAW_DIR / f"posts_{days}d{suffix}.json"
     payload = {
         "meta": meta,
         "posts": [asdict(p) for p in posts],
