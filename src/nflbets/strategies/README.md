@@ -4,6 +4,16 @@ Each subdirectory is **one betting algorithm**. They all plug into the same
 backtest harness (`nflbets.backtest.runner`) so you can compare them fairly
 on the same games + nflverse settlement.
 
+## Planned: A* filter search
+
+Hand-tuned consensus filters (no-big-fav, no-extremes, kind splits) are the
+current baseline. The roadmap to search those knobs with A* is documented in:
+
+`docs/plans/astar-filter-search.md`
+
+(Agents working in this repo should follow that plan when implementing
+automatic strategy / filter discovery.)
+
 ## Layout
 
 ```

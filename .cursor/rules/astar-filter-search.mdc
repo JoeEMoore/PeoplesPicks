@@ -1,0 +1,18 @@
+---
+description: Implement A* filter/strategy search for Reddit consensus — follow docs/plans/astar-filter-search.md
+alwaysApply: true
+---
+
+# A* filter search (planned feature)
+
+When the user asks to implement A*, automatic strategy discovery, filter search, or “build its own strategies,” **follow the full plan at**:
+
+`docs/plans/astar-filter-search.md`
+
+## Hard constraints
+
+- Parametric `FilterConfig` + one strategy factory — do not explode the registry with every node.
+- Reuse `run_strategy_backtest` / nflverse settlement; share one `odds_index` across evaluations.
+- `g` = train seasons (PnL + drawdown); `h` = reserved search holdout — **never** tune on the blind forward holdout used for claims.
+- Enforce `min_bets`; memoize configs; keep existing hand-tuned strategies behavior-identical.
+- Implement in the plan’s phase order (config → evaluate → A* → blind validation).
