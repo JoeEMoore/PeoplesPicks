@@ -5,8 +5,8 @@
   const money = (v) => {
     if (v == null || Number.isNaN(Number(v))) return "—";
     const n = Number(v);
-    const sign = n > 0 ? "+" : "";
-    return `${sign}$${n.toFixed(2)}`;
+    const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+    return `${sign}$${Math.abs(n).toFixed(2)}`;
   };
   const pct = (v) => {
     if (v == null || Number.isNaN(Number(v))) return "—";
@@ -161,7 +161,6 @@
       table,
       [
         { label: "Strategy" },
-        { label: "Window" },
         { label: "Bets", num: true },
         { label: "Hit", num: true },
         { label: "P&L", num: true },
@@ -172,7 +171,6 @@
             labelOf[r.strategy] || r.strategy
           }</a>`,
         },
-        { text: r.window || "2026_to_date" },
         { text: String(r.decided ?? "—") },
         { text: pct(r.hit_rate) },
         { text: money(r.total_pnl_usd), cls: pnlClass(r.total_pnl_usd) },
@@ -365,10 +363,10 @@
     const table = document.getElementById("holdout-table");
     const baselines = data.baselines || {};
     const rows = [
-      ["A* best (parametric)", data.astar_best],
-      ["reddit_consensus", baselines.reddit_consensus],
-      ["reddit_consensus_no_big_fav", baselines.reddit_consensus_no_big_fav],
-      ["reddit_consensus_no_extremes", baselines.reddit_consensus_no_extremes],
+      ["A* best", data.astar_best],
+      ["Reddit consensus", baselines.reddit_consensus],
+      ["Consensus (no big fav)", baselines.reddit_consensus_no_big_fav],
+      ["Consensus (no extremes)", baselines.reddit_consensus_no_extremes],
     ].filter(([, v]) => v);
     if (table) {
       fillTable(
@@ -396,7 +394,7 @@
           datasets: [
             {
               label: "PnL",
-              data: rows.map(([, r]) => Number(r.pnl ?? r.total_pnl_usd || 0)),
+              data: rows.map(([, r]) => Number((r.pnl ?? r.total_pnl_usd) || 0)),
               backgroundColor: ["#0d7377", "#264653", "#2a9d8f", "#e76f51"],
             },
           ],
