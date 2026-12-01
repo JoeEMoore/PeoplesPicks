@@ -109,18 +109,23 @@ def run_strategy_backtest(
     stake_usd: float = 10.0,
     ctx: StrategyContext | None = None,
     settings: Settings | None = None,
+    odds_index: dict | None = None,
 ) -> StrategyResult:
     """
     Run one strategy over finished games with shared nflverse settlement.
 
     Strategies only decide the pick; the harness grades P&L the same way.
+
+    If ``odds_index`` is provided (e.g. by A* search), reuse it and skip
+    ``build_odds_index()``. Otherwise build a fresh index as before.
     """
     settings = settings or get_settings()
     base_ctx = ctx or StrategyContext(settings=settings)
     if base_ctx.settings is None:
         base_ctx.settings = settings
 
-    odds_index = build_odds_index()
+    if odds_index is None:
+        odds_index = build_odds_index()
     result = StrategyResult(
         strategy=strategy.name,
         stake_usd=stake_usd,
