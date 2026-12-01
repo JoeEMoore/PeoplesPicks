@@ -4,15 +4,24 @@ Each subdirectory is **one betting algorithm**. They all plug into the same
 backtest harness (`nflbets.backtest.runner`) so you can compare them fairly
 on the same games + nflverse settlement.
 
-## Planned: A* filter search
+## A* filter search
 
 Hand-tuned consensus filters (no-big-fav, no-extremes, kind splits) are the
-current baseline. The roadmap to search those knobs with A* is documented in:
+current baseline. A* discovers stronger discrete `FilterConfig` combinations
+via the parametric strategy (not every node is registered).
 
-`docs/plans/astar-filter-search.md`
+Plan: `docs/plans/astar-filter-search.md`
 
-(Agents working in this repo should follow that plan when implementing
-automatic strategy / filter discovery.)
+```bash
+# Smoke (shared odds index; requires season post caches under RAW_DIR)
+python scripts/astar_reddit_filters.py --budget 100 --compare-baselines
+
+# Full-ish MVP budget + blind 2026 W1–W4 report (after search freezes)
+python scripts/astar_reddit_filters.py --budget 300 --compare-baselines --blind-after --markdown
+```
+
+Artifacts: `data/processed/search/astar_best.json`, `astar_log.json`.  
+Do **not** register `reddit_consensus_astar` until blind metrics look acceptable.
 
 ## Layout
 
