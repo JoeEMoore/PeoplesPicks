@@ -1,0 +1,75 @@
+{
+  "built_at": "2026-12-01T20:26:24.521717+00:00",
+  "stake_usd": 10.0,
+  "reg_only_default": true,
+  "strategies": [
+    {
+      "id": "reddit_consensus_no_big_fav",
+      "label": "Consensus (no big fav)",
+      "color": "#0d7377"
+    },
+    {
+      "id": "reddit_consensus",
+      "label": "Reddit consensus",
+      "color": "#264653"
+    },
+    {
+      "id": "reddit_consensus_no_extremes",
+      "label": "Consensus (no extremes)",
+      "color": "#2a9d8f"
+    },
+    {
+      "id": "reddit_spread_only",
+      "label": "Spread only",
+      "color": "#148f77"
+    },
+    {
+      "id": "reddit_ml_only",
+      "label": "ML only",
+      "color": "#9b2226"
+    },
+    {
+      "id": "reddit_spread_sentiment",
+      "label": "Spread + sentiment",
+      "color": "#1d3557"
+    },
+    {
+      "id": "closing_dog",
+      "label": "Closing dog",
+      "color": "#457b9d"
+    },
+    {
+      "id": "home_ml",
+      "label": "Home ML",
+      "color": "#e9c46a"
+    },
+    {
+      "id": "closing_home_spread",
+      "label": "Home spread",
+      "color": "#f4a261"
+    },
+    {
+      "id": "closing_favorite",
+      "label": "Closing favorite",
+      "color": "#e76f51"
+    }
+  ],
+  "past_seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "charts_2025": [
+    "assets/charts/2025/00_kpi_banner_2025.png",
+    "assets/charts/2025/01_pnl_by_strategy_2025.png",
+    "assets/charts/2025/02_hit_rate_vs_pnl_2025.png",
+    "assets/charts/2025/03_equity_curves_2025.png",
+    "assets/charts/2025/04_weekly_pnl_no_big_fav_2025.png",
+    "assets/charts/2025/05_fav_vs_dog_no_big_fav_2025.png",
+    "assets/charts/2025/06_pnl_by_pick_kind_no_big_fav_2025.png"
+  ],
+  "missing_count": 0,
+  "inventory_count": 52
+}

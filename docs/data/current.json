@@ -1,0 +1,40 @@
+{
+  "label": "2026 season to date (in progress)",
+  "note": "Partial season \u2014 not a completed-year result.",
+  "strategies": [
+    {
+      "strategy": "reddit_consensus_no_big_fav",
+      "season": null,
+      "decided": 74,
+      "wins": 30,
+      "losses": 44,
+      "hit_rate": 0.40540540540540543,
+      "total_pnl_usd": -114.4302,
+      "stake_usd": 10.0,
+      "skipped_games": 46,
+      "games": null,
+      "game_types": null,
+      "notes": "reddit_consensus_no_big_fav: 74 settled bets, 46 skipped, W=30 L=44 pnl=$-114.43",
+      "source_file": "backtest_reddit_consensus_no_big_fav_2026_to_date.json",
+      "window": "2026_to_date",
+      "status": "in_progress"
+    },
+    {
+      "strategy": "reddit_consensus_no_extremes",
+      "season": null,
+      "decided": 59,
+      "wins": 28,
+      "losses": 31,
+      "hit_rate": 0.4745762711864407,
+      "total_pnl_usd": -41.4302,
+      "stake_usd": 10.0,
+      "skipped_games": 61,
+      "games": null,
+      "game_types": null,
+      "notes": "reddit_consensus_no_extremes: 59 settled bets, 61 skipped, W=28 L=31 pnl=$-41.43",
+      "source_file": "backtest_reddit_consensus_no_extremes_2026_to_date.json",
+      "window": "2026_to_date",
+      "status": "in_progress"
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "2021": {
+    "season": 2021,
+    "strategies": [
+      {
+        "strategy": "reddit_consensus_no_big_fav",
+        "season": 2021,
+        "decided": 246,
+        "wins": 125,
+        "losses": 120,
+        "hit_rate": 0.5102040816326531,
+        "total_pnl_usd": 61.427,
+        "stake_usd": 10.0,
+        "skipped_games": 26,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_big_fav: 246 settled bets, 26 skipped, W=125 L=120 pnl=$61.43",
+        "source_file": "backtest_reddit_consensus_no_big_fav_2021.json"
+      },
+      {
+        "strategy": "reddit_consensus",
+        "season": 2021,
+        "decided": 272,
+        "wins": 143,
+        "losses": 128,
+        "hit_rate": 0.5276752767527675,
+        "total_pnl_usd": 43.2059,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus: 272 settled bets, 0 skipped, W=143 L=128 pnl=$43.21",
+        "source_file": "backtest_reddit_consensus_2021.json"
+      },
+      {
+        "strategy": "reddit_consensus_no_extremes",
+        "season": 2021,
+        "decided": 230,
+        "wins": 119,
+        "losses": 110,
+        "hit_rate": 0.519650655021834,
+        "total_pnl_usd": 43.627,
+        "stake_usd": 10.0,
+        "skipped_games": 42,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_extremes: 230 settled bets, 42 skipped, W=119 L=110 pnl=$43.63",
+        "source_file": "backtest_reddit_consensus_no_extremes_2021.json"
+      },
+      {
+        "strategy": "reddit_spread_only",
+        "season": 2021,
+        "decided": 238,
+        "wins": 124,
+        "losses": 113,
+        "hit_rate": 0.5232067510548524,
+        "total_pnl_usd": 53.1345,
+        "stake_usd": 10.0,
+        "skipped_games": 34,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_only: 238 settled bets, 34 skipped, W=124 L=113 pnl=$53.13",
+        "source_file": "backtest_reddit_spread_only_2021.json"
+      },
+      {
+        "strategy": "reddit_ml_only",
+        "season": 2021,
+        "decided": 271,
+        "wins": 153,
+        "losses": 118,
+        "hit_rate": 0.5645756457564576,
+        "total_pnl_usd": 240.8129,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_ml_only: 271 settled bets, 0 skipped, W=153 L=118 pnl=$240.81",
+        "source_file": "backtest_reddit_ml_only_2021.json"
+      },
+      {
+        "strategy": "reddit_spread_sentiment",
+        "season": 2021,
+        "decided": 102,
+        "wins": 65,
+        "losses": 35,
+        "hit_rate": 0.65,
+        "total_pnl_usd": 276.5156,
+        "stake_usd": 10.0,
+        "skipped_games": 170,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_sentiment: 102 settled bets, 170 skipped, W=65 L=35 pnl=$276.52",
+        "source_file": "backtest_reddit_spread_sentiment_2021.json"
+      },
+      {
+        "strategy": "closing_dog",
+        "season": 2021,
+        "decided": 271,
+        "wins": 102,
+        "losses": 169,
+        "hit_rate": 0.3763837638376384,
+        "total_pnl_usd": 281.5431,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_dog: 271 settled bets, 0 skipped, W=102 L=169 pnl=$281.54",
+        "source_file": "backtest_closing_dog_2021.json"
+      },
+      {
+        "strategy": "home_ml",
+        "season": 2021,
+        "decided": 271,
+        "wins": 140,
+        "losses": 131,
+        "hit_rate": 0.5166051660516605,
+        "total_pnl_usd": -103.2412,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "home_ml: 271 settled bets, 0 skipped, W=140 L=131 pnl=$-103.24",
+        "source_file": "backtest_home_ml_2021.json"
+      },
+      {
+        "strategy": "closing_home_spread",
+        "season": 2021,
+        "decided": 272,
+        "wins": 129,
+        "losses": 139,
+        "hit_rate": 0.48134328358208955,
+        "total_pnl_usd": -165.6546,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_home_spread: 272 settled bets, 0 skipped, W=129 L=139 pnl=$-165.65",
+        "source_file": "backtest_closing_home_spread_2021.json"
+      },
+      {
+        "strategy": "closing_favorite",
+        "season": 2021,
+        "decided": 271,
+        "wins": 169,
+        "losses": 102,
+        "hit_rate": 0.6236162361623616,
+        "total_pnl_usd": -324.877,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_favorite: 271 settled bets, 0 skipped, W=169 L=102 pnl=$-324.88",
+        "source_file": "backtest_closing_favorite_2021.json"
+      }
+    ],
+    "label": "NFL 2021 (REG)"
+  },
+  "2022": {
+    "season": 2022,
+    "strategies": [
+      {
+        "strategy": "reddit_consensus_no_big_fav",
+        "season": 2022,
+        "decided": 224,
+        "wins": 93,
+        "losses": 118,
+        "hit_rate": 0.44075829383886256,
+        "total_pnl_usd": -159.909,
+        "stake_usd": 10.0,
+        "skipped_games": 46,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_big_fav: 224 settled bets, 46 skipped, W=93 L=118 pnl=$-159.91",
+        "source_file": "backtest_reddit_consensus_no_big_fav_2022.json"
+      },
+      {
+        "strategy": "reddit_consensus",
+        "season": 2022,
+        "decided": 270,
+        "wins": 124,
+        "losses": 133,
+        "hit_rate": 0.48249027237354086,
+        "total_pnl_usd": -186.2802,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus: 270 settled bets, 0 skipped, W=124 L=133 pnl=$-186.28",
+        "source_file": "backtest_reddit_consensus_2022.json"
+      },
+      {
+        "strategy": "reddit_consensus_no_extremes",
+        "season": 2022,
+        "decided": 195,
+        "wins": 84,
+        "losses": 98,
+        "hit_rate": 0.46153846153846156,
+        "total_pnl_usd": -169.009,
+        "stake_usd": 10.0,
+        "skipped_games": 76,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_extremes: 195 settled bets, 76 skipped, W=84 L=98 pnl=$-169.01",
+        "source_file": "backtest_reddit_consensus_no_extremes_2022.json"
+      },
+      {
+        "strategy": "reddit_spread_only",
+        "season": 2022,
+        "decided": 193,
+        "wins": 84,
+        "losses": 96,
+        "hit_rate": 0.4666666666666667,
+        "total_pnl_usd": -158.8733,
+        "stake_usd": 10.0,
+        "skipped_games": 78,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_only: 193 settled bets, 78 skipped, W=84 L=96 pnl=$-158.87",
+        "source_file": "backtest_reddit_spread_only_2022.json"
+      },
+      {
+        "strategy": "reddit_ml_only",
+        "season": 2022,
+        "decided": 269,
+        "wins": 136,
+        "losses": 133,
+        "hit_rate": 0.5055762081784386,
+        "total_pnl_usd": -200.5465,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_ml_only: 269 settled bets, 0 skipped, W=136 L=133 pnl=$-200.55",
+        "source_file": "backtest_reddit_ml_only_2022.json"
+      },
+      {
+        "strategy": "reddit_spread_sentiment",
+        "season": 2022,
+        "decided": 69,
+        "wins": 35,
+        "losses": 28,
+        "hit_rate": 0.5555555555555556,
+        "total_pnl_usd": 53.69,
+        "stake_usd": 10.0,
+        "skipped_games": 202,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_sentiment: 69 settled bets, 202 skipped, W=35 L=28 pnl=$53.69",
+        "source_file": "backtest_reddit_spread_sentiment_2022.json"
+      },
+      {
+        "strategy": "closing_dog",
+        "season": 2022,
+        "decided": 269,
+        "wins": 92,
+        "losses": 177,
+        "hit_rate": 0.3420074349442379,
+        "total_pnl_usd": -202.9508,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_dog: 269 settled bets, 0 skipped, W=92 L=177 pnl=$-202.95",
+        "source_file": "backtest_closing_dog_2022.json"
+      },
+      {
+        "strategy": "home_ml",
+        "season": 2022,
+        "decided": 269,
+        "wins": 151,
+        "losses": 118,
+        "hit_rate": 0.5613382899628253,
+        "total_pnl_usd": -20.6959,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "home_ml: 269 settled bets, 0 skipped, W=151 L=118 pnl=$-20.70",
+        "source_file": "backtest_home_ml_2022.json"
+      },
+      {
+        "strategy": "closing_home_spread",
+        "season": 2022,
+        "decided": 271,
+        "wins": 129,
+        "losses": 132,
+        "hit_rate": 0.4942528735632184,
+        "total_pnl_usd": -98.0006,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_home_spread: 271 settled bets, 0 skipped, W=129 L=132 pnl=$-98.00",
+        "source_file": "backtest_closing_home_spread_2022.json"
+      },
+      {
+        "strategy": "closing_favorite",
+        "season": 2022,
+        "decided": 269,
+        "wins": 176,
+        "losses": 93,
+        "hit_rate": 0.654275092936803,
+        "total_pnl_usd": -85.4301,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 271,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_favorite: 269 settled bets, 0 skipped, W=176 L=93 pnl=$-85.43",
+        "source_file": "backtest_closing_favorite_2022.json"
+      }
+    ],
+    "label": "NFL 2022 (REG)"
+  },
+  "2023": {
+    "season": 2023,
+    "strategies": [
+      {
+        "strategy": "reddit_consensus_no_big_fav",
+        "season": 2023,
+        "decided": 194,
+        "wins": 85,
+        "losses": 106,
+        "hit_rate": 0.44502617801047123,
+        "total_pnl_usd": -179.3797,
+        "stake_usd": 10.0,
+        "skipped_games": 78,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_big_fav: 194 settled bets, 78 skipped, W=85 L=106 pnl=$-179.38",
+        "source_file": "backtest_reddit_consensus_no_big_fav_2023.json"
+      },
+      {
+        "strategy": "reddit_consensus",
+        "season": 2023,
+        "decided": 264,
+        "wins": 132,
+        "losses": 129,
+        "hit_rate": 0.5057471264367817,
+        "total_pnl_usd": -236.9962,
+        "stake_usd": 10.0,
+        "skipped_games": 8,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus: 264 settled bets, 8 skipped, W=132 L=129 pnl=$-237.00",
+        "source_file": "backtest_reddit_consensus_2023.json"
+      },
+      {
+        "strategy": "reddit_consensus_no_extremes",
+        "season": 2023,
+        "decided": 172,
+        "wins": 77,
+        "losses": 92,
+        "hit_rate": 0.4556213017751479,
+        "total_pnl_usd": -211.1797,
+        "stake_usd": 10.0,
+        "skipped_games": 100,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_extremes: 172 settled bets, 100 skipped, W=77 L=92 pnl=$-211.18",
+        "source_file": "backtest_reddit_consensus_no_extremes_2023.json"
+      },
+      {
+        "strategy": "reddit_spread_only",
+        "season": 2023,
+        "decided": 173,
+        "wins": 84,
+        "losses": 85,
+        "hit_rate": 0.4970414201183432,
+        "total_pnl_usd": -89.5038,
+        "stake_usd": 10.0,
+        "skipped_games": 99,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_only: 173 settled bets, 99 skipped, W=84 L=85 pnl=$-89.50",
+        "source_file": "backtest_reddit_spread_only_2023.json"
+      },
+      {
+        "strategy": "reddit_ml_only",
+        "season": 2023,
+        "decided": 264,
+        "wins": 126,
+        "losses": 138,
+        "hit_rate": 0.4772727272727273,
+        "total_pnl_usd": -418.7678,
+        "stake_usd": 10.0,
+        "skipped_games": 8,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_ml_only: 264 settled bets, 8 skipped, W=126 L=138 pnl=$-418.77",
+        "source_file": "backtest_reddit_ml_only_2023.json"
+      },
+      {
+        "strategy": "reddit_spread_sentiment",
+        "season": 2023,
+        "decided": 47,
+        "wins": 23,
+        "losses": 24,
+        "hit_rate": 0.48936170212765956,
+        "total_pnl_usd": -34.3519,
+        "stake_usd": 10.0,
+        "skipped_games": 225,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_sentiment: 47 settled bets, 225 skipped, W=23 L=24 pnl=$-34.35",
+        "source_file": "backtest_reddit_spread_sentiment_2023.json"
+      },
+      {
+        "strategy": "closing_dog",
+        "season": 2023,
+        "decided": 272,
+        "wins": 86,
+        "losses": 186,
+        "hit_rate": 0.3161764705882353,
+        "total_pnl_usd": -251.7538,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_dog: 272 settled bets, 0 skipped, W=86 L=186 pnl=$-251.75",
+        "source_file": "backtest_closing_dog_2023.json"
+      },
+      {
+        "strategy": "home_ml",
+        "season": 2023,
+        "decided": 272,
+        "wins": 151,
+        "losses": 121,
+        "hit_rate": 0.5551470588235294,
+        "total_pnl_usd": -77.9246,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "home_ml: 272 settled bets, 0 skipped, W=151 L=121 pnl=$-77.92",
+        "source_file": "backtest_home_ml_2023.json"
+      },
+      {
+        "strategy": "closing_home_spread",
+        "season": 2023,
+        "decided": 272,
+        "wins": 128,
+        "losses": 130,
+        "hit_rate": 0.49612403100775193,
+        "total_pnl_usd": -134.5776,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_home_spread: 272 settled bets, 0 skipped, W=128 L=130 pnl=$-134.58",
+        "source_file": "backtest_closing_home_spread_2023.json"
+      },
+      {
+        "strategy": "closing_favorite",
+        "season": 2023,
+        "decided": 272,
+        "wins": 184,
+        "losses": 88,
+        "hit_rate": 0.6764705882352942,
+        "total_pnl_usd": 21.1875,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_favorite: 272 settled bets, 0 skipped, W=184 L=88 pnl=$21.19",
+        "source_file": "backtest_closing_favorite_2023.json"
+      }
+    ],
+    "label": "NFL 2023 (REG)"
+  },
+  "2024": {
+    "season": 2024,
+    "strategies": [
+      {
+        "strategy": "reddit_consensus_no_big_fav",
+        "season": 2024,
+        "decided": 205,
+        "wins": 98,
+        "losses": 104,
+        "hit_rate": 0.48514851485148514,
+        "total_pnl_usd": -56.9321,
+        "stake_usd": 10.0,
+        "skipped_games": 67,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_big_fav: 205 settled bets, 67 skipped, W=98 L=104 pnl=$-56.93",
+        "source_file": "backtest_reddit_consensus_no_big_fav_2024.json"
+      },
+      {
+        "strategy": "reddit_consensus",
+        "season": 2024,
+        "decided": 271,
+        "wins": 146,
+        "losses": 122,
+        "hit_rate": 0.5447761194029851,
+        "total_pnl_usd": -32.5949,
+        "stake_usd": 10.0,
+        "skipped_games": 1,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus: 271 settled bets, 1 skipped, W=146 L=122 pnl=$-32.59",
+        "source_file": "backtest_reddit_consensus_2024.json"
+      },
+      {
+        "strategy": "reddit_consensus_no_extremes",
+        "season": 2024,
+        "decided": 184,
+        "wins": 91,
+        "losses": 90,
+        "hit_rate": 0.5027624309392266,
+        "total_pnl_usd": -58.3321,
+        "stake_usd": 10.0,
+        "skipped_games": 88,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_extremes: 184 settled bets, 88 skipped, W=91 L=90 pnl=$-58.33",
+        "source_file": "backtest_reddit_consensus_no_extremes_2024.json"
+      },
+      {
+        "strategy": "reddit_spread_only",
+        "season": 2024,
+        "decided": 230,
+        "wins": 113,
+        "losses": 112,
+        "hit_rate": 0.5022222222222222,
+        "total_pnl_usd": -91.4393,
+        "stake_usd": 10.0,
+        "skipped_games": 42,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_only: 230 settled bets, 42 skipped, W=113 L=112 pnl=$-91.44",
+        "source_file": "backtest_reddit_spread_only_2024.json"
+      },
+      {
+        "strategy": "reddit_ml_only",
+        "season": 2024,
+        "decided": 271,
+        "wins": 155,
+        "losses": 116,
+        "hit_rate": 0.5719557195571956,
+        "total_pnl_usd": -167.9171,
+        "stake_usd": 10.0,
+        "skipped_games": 1,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_ml_only: 271 settled bets, 1 skipped, W=155 L=116 pnl=$-167.92",
+        "source_file": "backtest_reddit_ml_only_2024.json"
+      },
+      {
+        "strategy": "reddit_spread_sentiment",
+        "season": 2024,
+        "decided": 154,
+        "wins": 80,
+        "losses": 72,
+        "hit_rate": 0.5263157894736842,
+        "total_pnl_usd": 7.846,
+        "stake_usd": 10.0,
+        "skipped_games": 118,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_sentiment: 154 settled bets, 118 skipped, W=80 L=72 pnl=$7.85",
+        "source_file": "backtest_reddit_spread_sentiment_2024.json"
+      },
+      {
+        "strategy": "closing_dog",
+        "season": 2024,
+        "decided": 272,
+        "wins": 78,
+        "losses": 194,
+        "hit_rate": 0.2867647058823529,
+        "total_pnl_usd": -592.6914,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_dog: 272 settled bets, 0 skipped, W=78 L=194 pnl=$-592.69",
+        "source_file": "backtest_closing_dog_2024.json"
+      },
+      {
+        "strategy": "home_ml",
+        "season": 2024,
+        "decided": 272,
+        "wins": 145,
+        "losses": 127,
+        "hit_rate": 0.5330882352941176,
+        "total_pnl_usd": -283.5649,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "home_ml: 272 settled bets, 0 skipped, W=145 L=127 pnl=$-283.56",
+        "source_file": "backtest_home_ml_2024.json"
+      },
+      {
+        "strategy": "closing_home_spread",
+        "season": 2024,
+        "decided": 272,
+        "wins": 137,
+        "losses": 131,
+        "hit_rate": 0.5111940298507462,
+        "total_pnl_usd": -55.849,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_home_spread: 272 settled bets, 0 skipped, W=137 L=131 pnl=$-55.85",
+        "source_file": "backtest_closing_home_spread_2024.json"
+      },
+      {
+        "strategy": "closing_favorite",
+        "season": 2024,
+        "decided": 272,
+        "wins": 195,
+        "losses": 77,
+        "hit_rate": 0.7169117647058824,
+        "total_pnl_usd": 150.176,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_favorite: 272 settled bets, 0 skipped, W=195 L=77 pnl=$150.18",
+        "source_file": "backtest_closing_favorite_2024.json"
+      }
+    ],
+    "label": "NFL 2024 (REG)"
+  },
+  "2025": {
+    "season": 2025,
+    "strategies": [
+      {
+        "strategy": "reddit_consensus_no_big_fav",
+        "season": 2025,
+        "decided": 196,
+        "wins": 100,
+        "losses": 94,
+        "hit_rate": 0.5154639175257731,
+        "total_pnl_usd": 144.386,
+        "stake_usd": 10.0,
+        "skipped_games": 76,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_big_fav: 196 settled bets, 76 skipped, W=100 L=94 pnl=$144.39",
+        "source_file": "backtest_reddit_consensus_no_big_fav_2025.json"
+      },
+      {
+        "strategy": "reddit_consensus",
+        "season": 2025,
+        "decided": 270,
+        "wins": 148,
+        "losses": 120,
+        "hit_rate": 0.5522388059701493,
+        "total_pnl_usd": 33.9606,
+        "stake_usd": 10.0,
+        "skipped_games": 2,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus: 270 settled bets, 2 skipped, W=148 L=120 pnl=$33.96",
+        "source_file": "backtest_reddit_consensus_2025.json"
+      },
+      {
+        "strategy": "reddit_consensus_no_extremes",
+        "season": 2025,
+        "decided": 166,
+        "wins": 88,
+        "losses": 76,
+        "hit_rate": 0.5365853658536586,
+        "total_pnl_usd": 56.686,
+        "stake_usd": 10.0,
+        "skipped_games": 106,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_consensus_no_extremes: 166 settled bets, 106 skipped, W=88 L=76 pnl=$56.69",
+        "source_file": "backtest_reddit_consensus_no_extremes_2025.json"
+      },
+      {
+        "strategy": "reddit_spread_only",
+        "season": 2025,
+        "decided": 154,
+        "wins": 77,
+        "losses": 75,
+        "hit_rate": 0.506578947368421,
+        "total_pnl_usd": -50.3199,
+        "stake_usd": 10.0,
+        "skipped_games": 118,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_only: 154 settled bets, 118 skipped, W=77 L=75 pnl=$-50.32",
+        "source_file": "backtest_reddit_spread_only_2025.json"
+      },
+      {
+        "strategy": "reddit_ml_only",
+        "season": 2025,
+        "decided": 269,
+        "wins": 158,
+        "losses": 111,
+        "hit_rate": 0.587360594795539,
+        "total_pnl_usd": -18.1239,
+        "stake_usd": 10.0,
+        "skipped_games": 2,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_ml_only: 269 settled bets, 2 skipped, W=158 L=111 pnl=$-18.12",
+        "source_file": "backtest_reddit_ml_only_2025.json"
+      },
+      {
+        "strategy": "reddit_spread_sentiment",
+        "season": 2025,
+        "decided": 119,
+        "wins": 52,
+        "losses": 65,
+        "hit_rate": 0.4444444444444444,
+        "total_pnl_usd": -176.5789,
+        "stake_usd": 10.0,
+        "skipped_games": 153,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "reddit_spread_sentiment: 119 settled bets, 153 skipped, W=52 L=65 pnl=$-176.58",
+        "source_file": "backtest_reddit_spread_sentiment_2025.json"
+      },
+      {
+        "strategy": "closing_dog",
+        "season": 2025,
+        "decided": 271,
+        "wins": 93,
+        "losses": 178,
+        "hit_rate": 0.34317343173431736,
+        "total_pnl_usd": -74.6654,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_dog: 271 settled bets, 0 skipped, W=93 L=178 pnl=$-74.67",
+        "source_file": "backtest_closing_dog_2025.json"
+      },
+      {
+        "strategy": "home_ml",
+        "season": 2025,
+        "decided": 271,
+        "wins": 146,
+        "losses": 125,
+        "hit_rate": 0.5387453874538746,
+        "total_pnl_usd": -133.6681,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "home_ml: 271 settled bets, 0 skipped, W=146 L=125 pnl=$-133.67",
+        "source_file": "backtest_home_ml_2025.json"
+      },
+      {
+        "strategy": "closing_home_spread",
+        "season": 2025,
+        "decided": 272,
+        "wins": 135,
+        "losses": 136,
+        "hit_rate": 0.4981549815498155,
+        "total_pnl_usd": -137.0004,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_home_spread: 272 settled bets, 0 skipped, W=135 L=136 pnl=$-137.00",
+        "source_file": "backtest_closing_home_spread_2025.json"
+      },
+      {
+        "strategy": "closing_favorite",
+        "season": 2025,
+        "decided": 271,
+        "wins": 177,
+        "losses": 94,
+        "hit_rate": 0.6531365313653137,
+        "total_pnl_usd": -190.4714,
+        "stake_usd": 10.0,
+        "skipped_games": 0,
+        "games": 272,
+        "game_types": [
+          "REG"
+        ],
+        "notes": "closing_favorite: 271 settled bets, 0 skipped, W=177 L=94 pnl=$-190.47",
+        "source_file": "backtest_closing_favorite_2025.json"
+      }
+    ],
+    "label": "NFL 2025 (REG)"
+  }
+}

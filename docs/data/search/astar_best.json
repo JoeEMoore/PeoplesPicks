@@ -1,0 +1,73 @@
+{
+  "run_at": "2026-12-01T20:13:36.003812+00:00",
+  "train_seasons": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "search_holdout_season": 2025,
+  "best": {
+    "config": {
+      "min_american_odds": -200.0,
+      "max_american_odds": 250.0,
+      "allowed_kinds": [
+        "ml"
+      ],
+      "min_mentions": 0,
+      "min_weighted_score": 0.0,
+      "lookback_days": 7
+    },
+    "g": 95.23895203986555,
+    "h": -44.470975362294915,
+    "f": 50.76797667757064,
+    "train_pnl": 28.533592792360245,
+    "holdout_pnl": 44.470975362294915,
+    "max_dd": 123.7725448322258,
+    "decided": 115,
+    "holdout_decided": 31,
+    "sparsity_penalty": 0.0,
+    "complexity": 3,
+    "details": {
+      "train_seasons": {
+        "2021": {
+          "decided": 9,
+          "pnl": 14.024967555156236,
+          "wins": 5,
+          "losses": 4
+        },
+        "2022": {
+          "decided": 10,
+          "pnl": 12.532533035548111,
+          "wins": 5,
+          "losses": 5
+        },
+        "2023": {
+          "decided": 39,
+          "pnl": -52.56004645336043,
+          "wins": 17,
+          "losses": 22
+        },
+        "2024": {
+          "decided": 57,
+          "pnl": 54.53613865501633,
+          "wins": 32,
+          "losses": 25
+        }
+      },
+      "holdout_seasons": {
+        "2025": {
+          "decided": 31,
+          "pnl": 44.470975362294915,
+          "wins": 17,
+          "losses": 14
+        }
+      },
+      "lambda_dd": 1.0,
+      "min_bets": 100,
+      "stake_usd": 10.0,
+      "h_definition": "-holdout_pnl"
+    }
+  },
+  "registry_note": "Do not register reddit_consensus_astar unless blind metrics are reviewed and acceptable."
+}
