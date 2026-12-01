@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About · Peoples Picks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-root="" data-page="about">
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html">Peoples <span>Picks</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="current/index.html" data-nav="current">Current</a>
+      <a href="seasons/index.html" data-nav="seasons">Seasons</a>
+      <a href="strategies/index.html" data-nav="strategies">Strategies</a>
+      <a href="search/index.html" data-nav="search">A* Search</a>
+      <a href="holdout/index.html" data-nav="holdout">Holdout</a>
+      <a href="about.html" data-nav="about">About</a>
+    </nav>
+  </header>
+  <main class="site-main">
+
+    <section class="page-intro">
+      <h1>Methods</h1>
+      <p class="lede">How these numbers were produced.</p>
+    </section>
+    <section class="section prose">
+      <ul>
+        <li><strong>Stake:</strong> $10 per settled bet.</li>
+        <li><strong>Games:</strong> REG-only by default (matches multi-season backtest script).</li>
+        <li><strong>Settlement:</strong> nflverse closing odds via the shared strategy runner.</li>
+        <li><strong>Reddit strategies:</strong> pre-kickoff posts only, 7-day lookback; season post caches — no live refetch from this site.</li>
+        <li><strong>A* search:</strong> train on completed seasons minus latest; search holdout = latest completed season; <em>marketing blind holdout (e.g. 2026 W1–W4) is never used as search h</em>.</li>
+        <li><strong>Registry:</strong> A* best config is not promoted to <code>reddit_consensus_astar</code> while blind metrics remain weak.</li>
+      </ul>
+      <p>Rebuild site data: <code>python scripts/build_pages_data.py</code></p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <p>Peoples Picks · static backtest dashboard · stake $10 · REG-only defaults</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ML only · Peoples Picks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body data-root="../" data-page="strategies">
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html">Peoples <span>Picks</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../current/index.html" data-nav="current">Current</a>
+      <a href="../seasons/index.html" data-nav="seasons">Seasons</a>
+      <a href="../strategies/index.html" data-nav="strategies">Strategies</a>
+      <a href="../search/index.html" data-nav="search">A* Search</a>
+      <a href="../holdout/index.html" data-nav="holdout">Holdout</a>
+      <a href="../about.html" data-nav="about">About</a>
+    </nav>
+  </header>
+  <main class="site-main">
+
+    <section class="page-intro">
+      <h1>ML only</h1>
+      <p class="lede"><code>reddit_ml_only</code></p>
+    </section>
+    <section class="section">
+      <div class="table-wrap"><table id="strategy-seasons" data-strategy="reddit_ml_only"></table></div>
+    </section>
+    <section class="section">
+      <h2>Season PnL</h2>
+      <canvas id="strategy-pnl-chart" height="120"></canvas>
+    </section>
+    <section class="section" id="strategy-viz-wrap" hidden>
+      <h2>2025 equity</h2>
+      <canvas id="strategy-equity-chart" height="120"></canvas>
+      <h2>2025 fav vs dog</h2>
+      <canvas id="strategy-fd-chart" height="100"></canvas>
+      <h2>2025 by pick kind</h2>
+      <canvas id="strategy-kind-chart" height="100"></canvas>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <p>Peoples Picks · static backtest dashboard · stake $10 · REG-only defaults</p>
+  </footer>
+</body>
+</html>

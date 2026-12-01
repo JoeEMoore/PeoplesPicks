@@ -1,0 +1,53 @@
+{
+  "window": "2026_w1_w4",
+  "note": "Blind marketing holdout. Never used inside A* neighbor acceptance or search h. A* config is reported only \u2014 not registered as reddit_consensus_astar.",
+  "astar_best": {
+    "decided": 9,
+    "wins": 3,
+    "losses": 6,
+    "hit_rate": 0.3333333333333333,
+    "pnl": -40.03490990990991,
+    "skipped": 55
+  },
+  "baselines": {
+    "reddit_consensus": {
+      "decided": 63,
+      "wins": 28,
+      "losses": 35,
+      "hit_rate": 0.4444444444444444,
+      "pnl": -141.62868081399074,
+      "skipped": 1
+    },
+    "reddit_consensus_no_big_fav": {
+      "decided": 43,
+      "wins": 17,
+      "losses": 26,
+      "hit_rate": 0.3953488372093023,
+      "pnl": -97.50588225275035,
+      "skipped": 21
+    },
+    "reddit_consensus_no_extremes": {
+      "decided": 35,
+      "wins": 16,
+      "losses": 19,
+      "hit_rate": 0.45714285714285713,
+      "pnl": -45.50588225275035,
+      "skipped": 29
+    }
+  },
+  "file_baseline_no_big_fav": {
+    "strategy": "reddit_consensus_no_big_fav",
+    "season": null,
+    "decided": 43,
+    "wins": 17,
+    "losses": 26,
+    "hit_rate": 0.3953488372093023,
+    "total_pnl_usd": -97.5059,
+    "stake_usd": 10.0,
+    "skipped_games": 21,
+    "games": 64,
+    "game_types": null,
+    "notes": "reddit_consensus_no_big_fav: 43 settled bets, 21 skipped, W=17 L=26 pnl=$-97.51",
+    "source_file": "backtest_reddit_consensus_no_big_fav_2026_w1_w4.json"
+  }
+}

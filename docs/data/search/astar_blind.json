@@ -1,0 +1,74 @@
+{
+  "blind_holdout": {
+    "window": "2026_w1_w4",
+    "note": "Computed once post-search; never used inside neighbor acceptance or h",
+    "astar_best": {
+      "decided": 9,
+      "wins": 3,
+      "losses": 6,
+      "hit_rate": 0.3333333333333333,
+      "pnl": -40.03490990990991,
+      "skipped": 55
+    },
+    "baselines": {
+      "reddit_consensus": {
+        "decided": 63,
+        "wins": 28,
+        "losses": 35,
+        "hit_rate": 0.4444444444444444,
+        "pnl": -141.62868081399074,
+        "skipped": 1
+      },
+      "reddit_consensus_no_big_fav": {
+        "decided": 43,
+        "wins": 17,
+        "losses": 26,
+        "hit_rate": 0.3953488372093023,
+        "pnl": -97.50588225275035,
+        "skipped": 21
+      },
+      "reddit_consensus_no_extremes": {
+        "decided": 35,
+        "wins": 16,
+        "losses": 19,
+        "hit_rate": 0.45714285714285713,
+        "pnl": -45.50588225275035,
+        "skipped": 29
+      }
+    }
+  },
+  "baselines_search_holdout": {
+    "reddit_consensus": {
+      "decided": 270,
+      "wins": 148,
+      "losses": 120,
+      "hit_rate": 0.5522388059701493,
+      "pnl": 33.96055175636506,
+      "skipped": 2
+    },
+    "reddit_consensus_no_big_fav": {
+      "decided": 196,
+      "wins": 100,
+      "losses": 94,
+      "hit_rate": 0.5154639175257731,
+      "pnl": 144.3860478884067,
+      "skipped": 76
+    },
+    "reddit_consensus_no_extremes": {
+      "decided": 166,
+      "wins": 88,
+      "losses": 76,
+      "hit_rate": 0.5365853658536586,
+      "pnl": 56.6860478884067,
+      "skipped": 106
+    },
+    "astar_best_parametric": {
+      "decided": 31,
+      "wins": 17,
+      "losses": 14,
+      "hit_rate": 0.5483870967741935,
+      "pnl": 44.470975362294915,
+      "skipped": 241
+    }
+  }
+}
